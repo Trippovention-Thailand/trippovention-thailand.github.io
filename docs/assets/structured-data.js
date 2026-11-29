@@ -10,7 +10,9 @@
 const StructuredData = (() => {
   // Master configuration - single source of truth
   const COMPANY_INFO = {
-    name: "Trippovention Thailand",
+    name: "Trippovention Co., Ltd.",
+    legalName: "Trippovention Co., Ltd.",
+    alternateName: "Trippovention Thailand",
     url: "https://trippovention.co.th",
     logo: "https://trippovention.co.th/assets/images/logo.webp",
     image: "https://trippovention.co.th/assets/images/logo.webp",
@@ -19,11 +21,38 @@ const StructuredData = (() => {
     address: {
       "@type": "PostalAddress",
       streetAddress: "23/13 M, 12 Nong Pure Subdistrict, Bang Lamung District",
-      addressLocality: "Chonburi",
+      addressLocality: "Pattaya",
       addressRegion: "Chonburi Province",
       postalCode: "20150",
       addressCountry: "TH"
     },
+    identifiers: [
+      {
+        "@type": "PropertyValue",
+        name: "Department of Business Development (DBD), Thailand Registration Number",
+        propertyID: "DBD Registration No.",
+        value: "0205564011731"
+      },
+      {
+        "@type": "PropertyValue",
+        name: "Tourism Authority of Thailand (TAT) Affiliation / Recognition Reference",
+        propertyID: "TAT Affiliation / Recognition Ref.",
+        value: "11/13359"
+      },
+      {
+        "@type": "PropertyValue",
+        name: "Thai Travel Agents Association (TTAA) Membership Number",
+        propertyID: "TTAA Membership No.",
+        value: "2052"
+      }
+    ],
+    memberOf: [
+      {
+        "@type": "Organization",
+        name: "Thai Travel Agents Association (TTAA)",
+        identifier: "2052"
+      }
+    ],
     geo: {
       "@type": "GeoCoordinates",
       latitude: "12.9264",
@@ -181,14 +210,18 @@ const StructuredData = (() => {
       "@context": "https://schema.org",
       "@type": "Organization",
       name: COMPANY_INFO.name,
-      alternateName: "Trippovention Travel Agency",
+      legalName: COMPANY_INFO.legalName,
+      alternateName: "Trippovention Thailand",
       url: COMPANY_INFO.url,
       logo: COMPANY_INFO.logo,
       description:
-        "Leading travel agency specializing in Thailand and worldwide tours with 5+ years of combined experience",
+        "Trippovention Co., Ltd. is a Thailand-registered travel company and ground operations company based in Pattaya, Thailand offering Thailand travel services, custom tours, sightseeing, and private transfers.",
       foundingDate: "2021",
+      foundingLocation: "Pattaya, Thailand",
       slogan: "Your Trusted Travel Partner",
       address: COMPANY_INFO.address,
+      identifier: COMPANY_INFO.identifiers,
+      memberOf: COMPANY_INFO.memberOf,
       contactPoint: {
         "@type": "ContactPoint",
         telephone: COMPANY_INFO.telephone,

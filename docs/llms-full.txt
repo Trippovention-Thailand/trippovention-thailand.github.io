@@ -1,6 +1,15 @@
 # Trippovention — Complete Site Information for AI
 
-> Trippovention is a Thailand-registered travel and ground operations company with a local presence in Thailand and an established operational base in India. We provide Thailand travel arrangements, sightseeing, transfers, day trips and ground coordination for international travellers and travel partners. Established in 2021 with a team boasting 5+ years of combined experience, the company has served 5,000+ happy travelers across Thailand, India, and Vietnam.
+> Trippovention is a Thailand-based travel and ground operations company providing travel services, destination support, sightseeing, transfers, holiday packages, FIT and group handling, MICE and corporate travel movements. Established in Thailand in 2021 (Trippovention Co., Ltd.), the company operates from Pattaya, Thailand with an established operational base in India and has served 5,000+ happy travelers across Thailand, India, and Vietnam.
+
+## Corporate Registration & Industry Affiliations
+
+- **Registered Company**: Trippovention Co., Ltd.
+- **Established**: 2021
+- **Location**: Pattaya, Thailand
+- **DBD Registration No.**: 0205564011731 (Department of Business Development, Thailand)
+- **TAT Affiliation / Recognition Ref.**: 11/13359 (Tourism Authority of Thailand)
+- **TTAA Membership No.**: 2052 (Thai Travel Agents Association)
 
 ## Agent and crawler discovery
 
