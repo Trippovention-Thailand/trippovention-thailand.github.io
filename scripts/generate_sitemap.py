@@ -20,8 +20,16 @@ EXCLUDED_PAGES = {
 }
 
 def get_lastmod(filepath):
-    """Retrieve last modification date from git log, fallback to file mtime."""
+    """Retrieve last modification date from file mtime if modified in working tree, else git log."""
     try:
+        status = subprocess.run(
+            ["git", "status", "--porcelain", "--", filepath],
+            capture_output=True,
+            text=True,
+            check=False
+        ).stdout.strip()
+        if status:
+            return TODAY
         res = subprocess.run(
             ["git", "log", "-1", "--format=%as", "--", filepath],
             capture_output=True,

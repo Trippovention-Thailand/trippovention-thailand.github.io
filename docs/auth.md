@@ -40,8 +40,12 @@ Please identify automated clients with a descriptive `User-Agent` and avoid aggr
 
 When supported by the client browser, the homepage may expose limited [WebMCP](https://webmachinelearning.github.io/webmcp/) tools via `assets/webmcp-agent.js` (package search hints, links to llms.txt). This does **not** replace llms.txt or HTML for full catalog coverage.
 
-## Human contact (quotes and bookings)
+## Human contact (quotes, bookings & B2B ground operations)
 
+- **Registered Entity:** Trippovention Co., Ltd. (Pattaya, Thailand | Established 2021)
+- **DBD Registration No.:** 0205564011731 (Department of Business Development, Thailand)
+- **TAT Affiliation / Recognition Ref.:** 11/13359 (Tourism Authority of Thailand)
+- **TTAA Membership No.:** 2052 (Thai Travel Agents Association)
 - **Email:** query@trippovention.co.th  
 - **Phone (Thailand):** +66 61 194 1106  
 - **Contact form:** [contact.html](https://trippovention.co.th/contact.html)

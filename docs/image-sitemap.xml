@@ -1203,5 +1203,13 @@
       <image:loc>https://trippovention.co.th/assets/images/packages/vietnam/hero_vietnam_heritage_escape.webp</image:loc>
       <image:title>Hero Vietnam Heritage Escape</image:title>
     </image:image>
+    <image:image>
+      <image:loc>https://trippovention.co.th/assets/images/credentials/dbd-thailand-logo.png</image:loc>
+      <image:title>Dbd Thailand Logo</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://trippovention.co.th/assets/images/credentials/ttaa-thailand-logo.png</image:loc>
+      <image:title>Ttaa Thailand Logo</image:title>
+    </image:image>
   </url>
 </urlset>
