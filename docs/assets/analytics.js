@@ -90,10 +90,39 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
+  // Track sightseeing product detail page view
+  const productBody = document.body;
+  if (productBody && productBody.dataset && productBody.dataset.productName) {
+    gtag("event", "view_sightseeing_product", {
+      event_category: "sightseeing_engagement",
+      event_label: productBody.dataset.productName,
+      product_category: productBody.dataset.productCategory || "Sightseeing",
+      page_path: window.location.pathname
+    });
+  }
+
+  // Track View Details clicks from catalogue cards
+  document.querySelectorAll(".btn-outline-details, .card-title-link, .card .btn[href$='.html']").forEach(function (link) {
+    link.addEventListener("click", function () {
+      const card = this.closest(".card");
+      const titleEl = card ? card.querySelector("h3") : null;
+      const productName = (titleEl && titleEl.textContent.trim()) || this.textContent.trim() || "Sightseeing Product";
+      gtag("event", "view_details_click", {
+        event_category: "sightseeing_catalogue",
+        event_label: productName,
+        target_url: this.getAttribute("href") || "",
+        page_path: window.location.pathname
+      });
+    });
+  });
+
   // Track package enquiry buttons
   document.querySelectorAll('.btn[href*="contact"], a[href*="contact"]').forEach(function (link) {
     link.addEventListener("click", function (e) {
-      const packageName = document.title || "Unknown Package";
+      const card = this.closest(".card");
+      const cardTitle = card && card.querySelector("h3") ? card.querySelector("h3").textContent.trim() : "";
+      const bodyProduct = document.body && document.body.dataset ? document.body.dataset.productName : "";
+      const packageName = cardTitle || bodyProduct || document.title || "Unknown Package";
       gtag("event", "enquiry_click", {
         event_category: "lead_generation",
         event_label: packageName,
