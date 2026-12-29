@@ -40,7 +40,13 @@ function loadGoogleAnalytics() {
   };
 }
 
-// Listen for cookie consent decision
+// Listen for cookie consent decision (also load immediately if already accepted)
+try {
+  if (localStorage.getItem("trippovention_cookie_consent") === "true") {
+    loadGoogleAnalytics();
+  }
+} catch (e) {}
+
 window.addEventListener("cookieConsentUpdated", function (event) {
   if (event.detail.accepted) {
     loadGoogleAnalytics();
@@ -53,8 +59,27 @@ window.addEventListener("cookieConsentUpdated", function (event) {
   }
 });
 
-// Event Tracking - Auto-track user interactions
-document.addEventListener("DOMContentLoaded", function () {
+// Event Tracking - Auto-track user interactions (supports both static and deferred dynamic load)
+function initTrippoventionAnalyticsTracking() {
+  if (window.__trippoventionAnalyticsBound) return;
+  window.__trippoventionAnalyticsBound = true;
+
+  // Automatic page-type view segmentation (destination, sightseeing activity, or holiday package)
+  const path = window.location.pathname || "/";
+  if (path.includes("/packages/")) {
+    const isIndex = path.endsWith("/") || path.endsWith("/index.html") || path.endsWith("/sightseeing.html");
+    const eventName = isIndex
+      ? "view_destination_page"
+      : document.body && document.body.dataset && document.body.dataset.productName
+        ? "view_activity_page"
+        : "view_package_page";
+    gtag("event", eventName, {
+      event_category: "content_engagement",
+      event_label: document.title || path,
+      page_path: path
+    });
+  }
+
   // Track phone call clicks
   document.querySelectorAll('a[href^="tel:"]').forEach(function (link) {
     link.addEventListener("click", function (e) {
@@ -156,4 +181,10 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     }
   });
-});
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initTrippoventionAnalyticsTracking);
+} else {
+  initTrippoventionAnalyticsTracking();
+}

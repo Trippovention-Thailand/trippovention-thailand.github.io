@@ -12,15 +12,15 @@ Content-Signal: ai-train=no, search=yes, ai-input=yes
 User-agent: *
 Allow: /
 
-# Sitemaps (Primary + Images)
+# Sitemaps (Sitemap Index + Primary + Images)
+Sitemap: https://trippovention.co.th/sitemap_index.xml
 Sitemap: https://trippovention.co.th/sitemap.xml
 Sitemap: https://trippovention.co.th/image-sitemap.xml
 
-# Disallow error and utility pages from indexing
-Disallow: /404.html
-Disallow: /offline.html
-Disallow: /thank-you.html
-Disallow: /search.html
+# Prevent crawling of parameterised internal search & error query URLs
+# Note: /404.html, /offline.html, /thank-you.html and /search.html use meta robots="noindex, nofollow"
+Disallow: /search.html?
+Disallow: /*?q=*
 Disallow: /*?error=*
 
 # Disallow validation and development folders
