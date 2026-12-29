@@ -549,27 +549,30 @@ function showUpdateNotification() {
   }, 30000);
 }
 
-// Automatically initialize internal website search engine across all pages
-(function initGlobalSearchEngine() {
+// Automatically initialize internal website search engine, GDPR consent & GA4 analytics across all pages
+(function initGlobalSiteScripts() {
   if (window.TRIPPOVENTION_SEARCH_INIT_FLAG) return;
   window.TRIPPOVENTION_SEARCH_INIT_FLAG = true;
 
-  if (!document.querySelector('script[src*="search.js"]')) {
-    const scripts = document.querySelectorAll('script[src*="app.js"]');
-    let prefix = '';
-    for (let s of scripts) {
-      const src = s.getAttribute('src');
-      const idx = src.indexOf('assets/');
-      if (idx !== -1) {
-        prefix = src.substring(0, idx);
-        break;
-      }
+  const scripts = document.querySelectorAll('script[src*="app.js"]');
+  let prefix = "";
+  for (let s of scripts) {
+    const src = s.getAttribute("src") || "";
+    const idx = src.indexOf("assets/");
+    if (idx !== -1) {
+      prefix = src.substring(0, idx);
+      break;
     }
-    const searchScript = document.createElement('script');
-    searchScript.src = prefix + 'assets/search.js';
-    searchScript.defer = true;
-    document.body.appendChild(searchScript);
   }
+
+  ["search.js", "cookie-consent.js", "analytics.js"].forEach(file => {
+    if (!document.querySelector('script[src*="' + file + '"]')) {
+      const el = document.createElement("script");
+      el.src = prefix + "assets/" + file;
+      el.defer = true;
+      document.body.appendChild(el);
+    }
+  });
 })();
 
 // FAQ Accordion Enhancement: single-open accordion behavior per FAQ container
